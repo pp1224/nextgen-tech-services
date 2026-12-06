@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextGen Tech Services — FinTech, AI, Cybersecurity &amp; QA Engineering</title>
+  <meta name="description" content="NextGen Tech Services engineers high-trust FinTech platforms, Special FinTech integrations, AI bots, Web apps, Cybersecurity VAPT, and QA Automation." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oceanDeep: '#0B2545',
+            oceanMid: '#134074',
+            oceanBlue: '#0284C7',
+            oceanDark: '#0369A1',
+            royalBlue: '#2563EB',
+            skyGlow: '#38BDF8',
+            iceBlue: '#EEF4FB',
+            skyMist: '#E6EFF9',
+            ink: '#0F172A',
+            body: '#475569',
+            tealBrand: '#0D9488',
+            amberBrand: '#D97706',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'card': '0 4px 16px -2px rgba(11, 37, 69, 0.07), 0 2px 6px -1px rgba(11, 37, 69, 0.04)',
+            'card-hover': '0 18px 36px -8px rgba(11, 37, 69, 0.14), 0 6px 14px -4px rgba(2, 132, 199, 0.08)',
+            'ocean': '0 24px 48px -12px rgba(11, 37, 69, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #EEF4FB;
+      color: #0F172A;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Hide scrollbar for swipeable horizontal tab bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Deep Ocean Navy-Teal gradient surface */
+    .bg-deep-ocean {
+      background: linear-gradient(135deg, #0B2545 0%, #10335C 52%, #134074 100%);
+    }
+
+    /* Subtle architectural grid overlay for Deep Ocean sections */
+    .ocean-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Chat typing indicator */
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      animation: bounceDot 1.3s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Toast slide-in */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-animate {
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-oceanBlue/20 selection:text-oceanDeep">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                                          -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100vw-2rem)]"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY RESPONSIVE DEEP OCEAN NAVBAR                                -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-[#0B2545]/95 backdrop-blur-md border-b border-sky-400/20 transition-shadow duration-200 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-skyGlow to-oceanBlue flex items-center justify-center text-oceanDeep shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white leading-none truncate">
+              NextGen <span class="text-skyGlow">Tech Services</span>
+            </span>
+            <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-sky-200/75 mt-0.5 truncate">FinTech &bull; AI &bull; Security</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-sky-100/85" aria-label="Primary Navigation">
+          <a href="#fintech" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>FinTech</span>
+          </a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#estimator" class="hover:text-white transition-colors">Estimator</a>
+          <a href="#solutions" class="hover:text-white transition-colors">Solutions</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Currency Toggle, CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- INR / USD Currency Toggle -->
+          <div class="inline-flex items-center rounded-full bg-white/10 border border-sky-400/25 p-0.5" role="group" aria-label="Select Currency">
+            <button type="button" data-currency="INR" class="currency-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-bold transition-all bg-skyGlow text-oceanDeep">INR ₹</button>
+            <button type="button" data-currency="USD" class="currency-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-bold transition-all text-sky-100 hover:text-white">USD $</button>
+          </div>
+
+          <a href="#contact" class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-oceanBlue hover:bg-sky-500 shadow-md transition-all">
+            <span>Get a Quote</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-sky-400/25 bg-white/10 text-white hover:bg-white/20 transition-colors">
+            <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B2545] border-b border-sky-400/20 shadow-ocean w-full">
+      <div class="px-4 pt-2 pb-5 space-y-1">
+        <a href="#fintech" class="mobile-nav-link flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-300 hover:bg-amber-400/10">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> FinTech Specialty
+        </a>
+        <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white">Services</a>
+        <a href="#estimator" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white">Estimator</a>
+        <a href="#solutions" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white">Solutions</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white">Contact</a>
+        <div class="pt-2">
+          <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full text-sm font-semibold text-white bg-oceanBlue hover:bg-sky-500 transition-colors">
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="overflow-x-hidden w-full">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION (#hero) — DEEP OCEAN NAVY-TEAL GRADIENT             -->
+    <!-- =================================================================== -->
+    <section id="hero" class="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-24 bg-deep-ocean text-white overflow-x-hidden">
+      <!-- Subtle Architectural Grid & Cyan Glows -->
+      <div class="absolute inset-0 ocean-grid pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-skyGlow/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-tealBrand/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Executive Copy -->
+          <div class="lg:col-span-6 min-w-0 w-full max-w-full space-y-6 text-center lg:text-left">
+            <!-- Launch Badge -->
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-sky-300/30 text-sky-200 text-xs font-mono font-semibold tracking-wide max-w-full">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-skyGlow opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-skyGlow"></span>
+              </span>
+              <span>LAUNCHING NOW &bull; ENTERPRISE &amp; STARTUP READY</span>
+            </div>
+
+            <!-- Bold Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.12] break-words">
+              Engineering High-Trust <span class="text-skyGlow">FinTech, AI</span> &amp; Secure Software
+            </h1>
+
+            <!-- Clear Subheadline -->
+            <p class="text-base sm:text-lg text-sky-100/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Your dedicated engineering partner for <strong class="text-amber-300 font-semibold">Special FinTech Integrations &amp; Cores</strong>, <strong class="text-white font-semibold">Web Development</strong>, <strong class="text-white font-semibold">AI Bots</strong>, <strong class="text-white font-semibold">Data BI</strong>, <strong class="text-teal-300 font-semibold">Cybersecurity</strong>, and <strong class="text-teal-300 font-semibold">QA Automation</strong>.
+            </p>
+
+            <!-- Two Responsive CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1">
+              <a href="#estimator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base text-white bg-oceanBlue hover:bg-sky-500 shadow-lg transition-all hover:-translate-y-0.5">
+                <span>Estimate Your Project</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#fintech" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base text-amber-200 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 transition-all hover:-translate-y-0.5">
+                <span>★ Explore FinTech Specialty</span>
+              </a>
+            </div>
+
+            <!-- 3-Metric Trust Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-sky-300/20 max-w-xl mx-auto lg:mx-0">
+              <div class="min-w-0">
+                <div class="font-display text-lg sm:text-xl font-extrabold text-white">99.99%</div>
+                <div class="text-xs text-sky-200/80 mt-0.5">Uptime Architecture</div>
+              </div>
+              <div class="min-w-0">
+                <div class="font-display text-lg sm:text-xl font-extrabold text-amber-300">OWASP &amp; PCI</div>
+                <div class="text-xs text-sky-200/80 mt-0.5">Security &amp; Compliance</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 min-w-0">
+                <div class="font-display text-lg sm:text-xl font-extrabold text-teal-300">24/7 AI &amp; QA</div>
+                <div class="text-xs text-sky-200/80 mt-0.5">Automated Pipelines</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Stripe-Style Light Interactive Product Console -->
+          <div class="lg:col-span-6 min-w-0 w-full max-w-full">
+            <div class="mx-auto w-full max-w-xl min-w-0">
+              <div class="rounded-3xl bg-white text-ink border border-sky-200/40 shadow-ocean overflow-hidden w-full max-w-full">
+                <!-- Console Top Bar -->
+                <div class="px-4 sm:px-5 py-3.5 bg-iceBlue border-b border-slate-200/90 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <span class="text-xs font-mono font-medium text-body truncate ml-1">nextgen.live / console</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Preview
+                  </span>
+                </div>
+
+                <!-- 4 Swipeable Tabs (no-scrollbar, shrink-0) -->
+                <div class="flex overflow-x-auto no-scrollbar gap-1.5 px-3 sm:px-4 py-2.5 bg-white border-b border-slate-200/90 w-full" role="tablist" aria-label="Interactive Product Previews">
+                  <button type="button" data-preview-tab="fintech" class="preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">FinTech Flow</button>
+                  <button type="button" data-preview-tab="aibot" class="preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">AI Bot Live</button>
+                  <button type="button" data-preview-tab="secqa" class="preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Security &amp; QA</button>
+                  <button type="button" data-preview-tab="data" class="preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Data &amp; BI</button>
+                </div>
+
+                <!-- Dynamic Preview Stage -->
+                <div id="preview-stage" class="p-4 sm:p-6 bg-white min-h-[305px] w-full max-w-full"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SPECIAL SERVICES — FINTECH ENGINEERING & INTEGRATIONS (#fintech) -->
+    <!-- =================================================================== -->
+    <section id="fintech" class="relative py-20 lg:py-24 bg-deep-ocean text-white border-t border-sky-400/20 overflow-hidden">
+      <div class="absolute inset-0 ocean-grid pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+            <span>★ SPECIALTY</span>
+            <span class="text-amber-200/80">&bull;</span>
+            <span>FINTECH ENGINEERING &amp; INTEGRATIONS</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">
+            Built for <span class="text-amber-300">Small Products &amp; Global Scale</span>
+          </h2>
+          <p class="text-sky-100/85 text-base sm:text-lg">
+            Whether you need rapid Stripe/Razorpay/UPI integrations for an MVP or a custom Java/Spring Boot double-entry ledger built from scratch, we engineer financial software with zero duplicate charges and full auditability.
+          </p>
+        </div>
+
+        <!-- Side-by-Side Comparison Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 reveal">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-sky-300/25 p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-400/20 text-skyGlow flex items-center justify-center shrink-0 font-mono font-bold text-sm">MVP</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-white text-base mb-1">For Startups &amp; Small Products</h3>
+              <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                Rapid payment gateway, UPI, and Stripe setup, digital KYC/AML onboarding, automated billing webhooks, and lean MVP digital wallets.
+              </p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-amber-400/10 backdrop-blur-sm border border-amber-400/35 p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 font-mono font-bold text-sm">ENT</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-amber-200 text-base mb-1">For Enterprise &amp; Scale-Ups</h3>
+              <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                High-throughput double-entry ledgers, multi-currency billing, Kafka event streaming, reconciliation engines, and PCI-DSS security hardening.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Detailed Featured FinTech Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+          <!-- Featured Card 1: FinTech Special Integrations -->
+          <article class="rounded-3xl bg-white text-ink border border-amber-300/50 p-6 sm:p-8 shadow-ocean flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold">★ SPECIALTY INTEGRATION</span>
+                <span class="text-xs font-mono text-body">1–3 Weeks Launch</span>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-oceanDeep mb-2">FinTech Special Integrations</h3>
+              <p class="text-sm text-body leading-relaxed mb-5">
+                Plug-and-play and custom orchestration for Stripe, Razorpay, Plaid, UPI, KYC/AML providers, and banking APIs with strict idempotency and webhook retry safety.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">Stripe &amp; Razorpay</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">UPI &amp; Plaid</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">KYC / AML</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">Idempotent Webhooks</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button type="button" data-service-id="fintech-integrations" class="open-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-oceanBlue hover:bg-oceanDark shadow-sm transition-all">
+                <span>View Deliverables</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+              </button>
+              <span class="text-xs font-mono font-semibold text-amber-700">Small &amp; Enterprise</span>
+            </div>
+          </article>
+
+          <!-- Featured Card 2: FinTech Product Development from Scratch -->
+          <article class="rounded-3xl bg-white text-ink border border-amber-300/50 p-6 sm:p-8 shadow-ocean flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold">★ CORE PLATFORM BUILD</span>
+                <span class="text-xs font-mono text-body">6–12 Weeks Core</span>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-oceanDeep mb-2">FinTech Product Development from Scratch</h3>
+              <p class="text-sm text-body leading-relaxed mb-5">
+                End-to-end engineering for digital wallets, lending/NBFC platforms, payment orchestrators, and Java/Spring Boot microservices ledgers built for scale.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">Java 21 &amp; Spring Boot</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">Double-Entry Ledger</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">Apache Kafka</span>
+                <span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDark text-xs font-mono font-medium">PCI-DSS Ready</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button type="button" data-service-id="fintech-scratch" class="open-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-oceanDeep bg-amber-400 hover:bg-amber-300 shadow-sm transition-all">
+                <span>View Deliverables</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+              </button>
+              <span class="text-xs font-mono font-semibold text-oceanDark">ACID Microservices</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. CORE CAPABILITIES — MODULAR 12-COLUMN BENTO GRID (#services)     -->
+    <!-- =================================================================== -->
+    <section id="services" class="py-20 lg:py-24 bg-iceBlue">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-oceanDark mb-2.5">Core Capabilities</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-oceanDeep mb-4">
+            Modular Engineering <span class="text-oceanBlue">Built for Scale</span>
+          </h2>
+          <p class="text-body text-base sm:text-lg">
+            Seven core engineering capabilities complementing our FinTech specialty—click <strong>View Deliverables</strong> on any tile to inspect tech stacks, timelines, and indicative starting prices.
+          </p>
+        </div>
+
+        <!-- Asymmetric 12-Column Bento Grid (Rendered via JS) -->
+        <div id="bento-services-grid" class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. LIVE PROJECT SCOPE ESTIMATOR (#estimator on Sky Mist #E6EFF9)    -->
+    <!-- =================================================================== -->
+    <section id="estimator" class="py-20 lg:py-24 bg-skyMist border-y border-blue-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-oceanDark mb-2.5">Transparent Planning</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-oceanDeep mb-4">
+            Live <span class="text-oceanBlue">Project Scope Estimator</span>
+          </h2>
+          <p class="text-body text-base sm:text-lg">
+            Toggle any combination of our 9 services and select your complexity tier for an instant indicative investment range (INR or USD) and delivery timeline.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-blue-200/80 shadow-card p-6 sm:p-8 lg:p-10 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <!-- Left: 9 Service Toggles + Complexity -->
+            <div class="lg:col-span-8 min-w-0 space-y-8">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <h3 class="font-display text-lg font-bold text-oceanDeep">1. Select Services (9 Available)</h3>
+                  <span id="est-selected-count" class="text-xs font-mono font-semibold text-oceanDark bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">1 selected</span>
+                </div>
+                <div id="estimator-services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+              </div>
+
+              <div>
+                <h3 class="font-display text-lg font-bold text-oceanDeep mb-4">2. Product Scale &amp; Complexity</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" role="radiogroup" aria-label="Project Complexity">
+                  <button type="button" data-complexity="mvp" class="complexity-btn text-left p-4 rounded-2xl border-2 border-oceanBlue bg-sky-50/70 transition-all">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display font-bold text-oceanDeep text-sm">MVP / Small Product</span>
+                      <span class="text-xs font-mono font-semibold text-oceanBlue">1.0x</span>
+                    </div>
+                    <p class="text-xs text-body">Fast launch with core features &amp; plug-and-play APIs.</p>
+                  </button>
+                  <button type="button" data-complexity="standard" class="complexity-btn text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 transition-all">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display font-bold text-oceanDeep text-sm">Standard / Growth</span>
+                      <span class="text-xs font-mono font-semibold text-oceanDark">1.6x</span>
+                    </div>
+                    <p class="text-xs text-body">Custom architecture, QA automation &amp; security checks.</p>
+                  </button>
+                  <button type="button" data-complexity="enterprise" class="complexity-btn text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-amber-300 transition-all">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display font-bold text-oceanDeep text-sm">Enterprise / High-Scale</span>
+                      <span class="text-xs font-mono font-semibold text-amber-700">2.4x</span>
+                    </div>
+                    <p class="text-xs text-body">High-throughput microservices, ledgers &amp; full SLAs.</p>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Deep Ocean Navy Live Summary Panel -->
+            <div class="lg:col-span-4 min-w-0">
+              <div class="h-full rounded-3xl bg-deep-ocean text-white border border-sky-400/20 p-6 shadow-ocean flex flex-col justify-between">
+                <div class="space-y-5">
+                  <div class="flex items-center justify-between border-b border-sky-300/20 pb-4">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-200">Indicative Estimate</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-teal-400/20 text-teal-200 border border-teal-300/30 text-[11px] font-semibold">Starting Rates</span>
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-sky-200/80 uppercase tracking-wide font-medium mb-1">Investment Range</div>
+                    <div id="est-price" class="font-display text-3xl sm:text-4xl font-extrabold text-white">₹1,85,000 – ₹3,35,000</div>
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-sky-200/80 uppercase tracking-wide font-medium mb-1">Estimated Timeline</div>
+                    <div id="est-timeline" class="font-display text-2xl font-bold text-skyGlow">2 – 4 Weeks</div>
+                  </div>
+
+                  <div class="pt-3 border-t border-sky-300/20">
+                    <div class="text-xs font-semibold text-sky-100 mb-2">Selected Scope:</div>
+                    <ul id="est-summary-list" class="space-y-1.5 text-xs text-sky-100/85"></ul>
+                  </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-sky-300/20">
+                  <button id="lock-scope-btn" type="button" class="w-full py-3.5 px-5 rounded-full font-semibold text-sm text-white bg-oceanBlue hover:bg-sky-500 shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>Lock In Scope &amp; Contact Us</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                  </button>
+                  <p class="text-[11px] text-sky-200/75 text-center mt-2.5">
+                    Populates your selected scope into the contact form below.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. FILTERABLE SOLUTIONS BLUEPRINTS (#solutions on Ice Blue)         -->
+    <!-- =================================================================== -->
+    <section id="solutions" class="py-20 lg:py-24 bg-iceBlue">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-oceanDark mb-2.5">Solutions Blueprints</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-oceanDeep mb-3">
+              Production <span class="text-oceanBlue">Reference Architectures</span>
+            </h2>
+            <p class="text-body text-base">
+              Battle-tested architectural patterns we customize for FinTech, AI agents, Web &amp; APIs, Cybersecurity &amp; QA, and Data platforms.
+            </p>
+          </div>
+
+          <!-- 6 Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter solutions by category">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-oceanDeep text-white shadow-sm transition-all">All</button>
+            <button type="button" data-filter="fintech" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-amber-400 hover:text-amber-700 transition-all">FinTech</button>
+            <button type="button" data-filter="ai" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-oceanBlue hover:text-oceanBlue transition-all">AI &amp; Bots</button>
+            <button type="button" data-filter="webapi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-royalBlue hover:text-royalBlue transition-all">Web &amp; APIs</button>
+            <button type="button" data-filter="secqa" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-tealBrand hover:text-tealBrand transition-all">Security &amp; QA</button>
+            <button type="button" data-filter="data" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-oceanBlue hover:text-oceanDark transition-all">Data</button>
+          </div>
+        </div>
+
+        <div id="solutions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. 4-STEP LAUNCH PROCESS (#process on Sky Mist)                     -->
+    <!-- =================================================================== -->
+    <section id="process" class="py-20 lg:py-24 bg-skyMist border-t border-blue-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-oceanDark mb-2.5">How We Deliver</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-oceanDeep mb-4">
+            4-Step <span class="text-oceanBlue">Launch Process</span>
+          </h2>
+          <p class="text-body text-base sm:text-lg">
+            A disciplined, security-first engineering roadmap taking your product from discovery to zero-downtime launch.
+          </p>
+        </div>
+
+        <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-sky-300 via-oceanBlue to-tealBrand pointer-events-none"></div>
+
+          <div class="bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card relative reveal">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-200 text-oceanDark font-display font-extrabold text-base flex items-center justify-center mb-5">01</div>
+            <h3 class="font-display text-lg font-bold text-oceanDeep mb-2">Discovery &amp; Architecture</h3>
+            <p class="text-sm text-body leading-relaxed">
+              We align on business goals, FinTech/API integrations, database schemas, and clear milestone deliverables.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card relative reveal">
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 text-oceanBlue font-display font-extrabold text-base flex items-center justify-center mb-5">02</div>
+            <h3 class="font-display text-lg font-bold text-oceanDeep mb-2">Agile Build &amp; Integration</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Weekly sprint demos building your React/Java apps, AI agents, payment rails, and third-party webhooks.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card relative reveal">
+            <div class="w-11 h-11 rounded-2xl bg-teal-50 border border-teal-200 text-tealBrand font-display font-extrabold text-base flex items-center justify-center mb-5">03</div>
+            <h3 class="font-display text-lg font-bold text-oceanDeep mb-2">Security Audit &amp; Automated QA</h3>
+            <p class="text-sm text-body leading-relaxed">
+              OWASP Top 10 hardening, VAPT checks, and automated Selenium/Playwright Cucumber BDD regression suites.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card relative reveal">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 font-display font-extrabold text-base flex items-center justify-center mb-5">04</div>
+            <h3 class="font-display text-lg font-bold text-oceanDeep mb-2">Launch &amp; Scale</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Zero-downtime AWS/cloud deployment, live KPI monitoring, full documentation handoff, and ongoing support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. CONTACT SECTION (#contact on Ice Blue)                           -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-20 lg:py-24 bg-iceBlue border-t border-blue-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Direct Contact Card -->
+          <div class="lg:col-span-5 min-w-0 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-teal-200 text-tealBrand text-xs font-semibold shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-tealBrand"></span>
+              FREE TECHNICAL DISCOVERY CALL
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-oceanDeep leading-tight">
+              Let's Engineer Your <span class="text-oceanBlue">Next Big Launch</span>
+            </h2>
+            <p class="text-body leading-relaxed">
+              Share your requirements and our engineering team will respond within <strong>12 hours</strong> with a clear architecture plan, timeline, and transparent quote.
+            </p>
+
+            <div class="space-y-3.5 pt-2">
+              <div class="rounded-2xl bg-white border border-blue-200/80 p-4 shadow-card flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-iceBlue border border-blue-200 flex items-center justify-center text-oceanBlue shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-body font-medium">Direct Email</div>
+                  <a id="direct-email-link" href="mailto:prathmesh18102001@gmail.com?cc=pspandit189@gmail.com" class="text-sm sm:text-base font-semibold text-oceanDeep hover:text-oceanBlue transition-colors break-all">prathmesh18102001@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-blue-200/80 p-4 shadow-card flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-iceBlue border border-blue-200 flex items-center justify-center text-tealBrand shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-body font-medium">Location &amp; Availability</div>
+                  <div class="text-sm sm:text-base font-semibold text-oceanDeep">Pune, India &bull; Global Remote</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-blue-200/80 p-4 shadow-card flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-iceBlue border border-blue-200 flex items-center justify-center text-amberBrand shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-body font-medium">Response SLA</div>
+                  <div class="text-sm sm:text-base font-semibold text-oceanDeep">Under 12 Hours &bull; NDA Ready</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Validated Contact Form -->
+          <div class="lg:col-span-7 min-w-0 reveal">
+            <div class="bg-white rounded-3xl border border-blue-200/90 shadow-card p-6 sm:p-8">
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-oceanDeep mb-2">Full Name *</label>
+                    <input id="contact-name" name="name" type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-iceBlue/70 border border-slate-300 text-ink placeholder-slate-400 focus:bg-white focus:outline-none focus:border-oceanBlue focus:ring-2 focus:ring-oceanBlue/20 transition-all" />
+                    <p id="err-name" class="hidden text-xs text-rose-600 mt-1.5">Please enter your name.</p>
+                  </div>
+
+                  <div>
+                    <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-oceanDeep mb-2">Work Email *</label>
+                    <input id="contact-email" name="email" type="email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-iceBlue/70 border border-slate-300 text-ink placeholder-slate-400 focus:bg-white focus:outline-none focus:border-oceanBlue focus:ring-2 focus:ring-oceanBlue/20 transition-all" />
+                    <p id="err-email" class="hidden text-xs text-rose-600 mt-1.5">Please enter a valid email address.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-service" class="block text-xs font-semibold uppercase tracking-wider text-oceanDeep mb-2">Service Interest *</label>
+                  <select id="contact-service" name="service" class="w-full px-4 py-3 rounded-xl bg-iceBlue/70 border border-slate-300 text-ink focus:bg-white focus:outline-none focus:border-oceanBlue focus:ring-2 focus:ring-oceanBlue/20 transition-all">
+                    <option value="FinTech Special Integrations">★ FinTech Special Integrations</option>
+                    <option value="FinTech Product Development from Scratch">★ FinTech Product Development from Scratch</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="AI Integration & Custom LLMs">AI Integration &amp; Custom LLMs</option>
+                    <option value="AI Bot Creation">AI Bot Creation</option>
+                    <option value="Cybersecurity">Cybersecurity (VAPT &amp; OWASP)</option>
+                    <option value="QA & Automation Testing">QA &amp; Automation Testing</option>
+                    <option value="Third-Party Integrations">Third-Party Integrations</option>
+                    <option value="Data Analysis & BI">Data Analysis &amp; BI</option>
+                    <option value="Multiple / Custom Tech Solution">Multiple / Custom Tech Solution</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-details" class="block text-xs font-semibold uppercase tracking-wider text-oceanDeep mb-2">Project Scope &amp; Details *</label>
+                  <textarea id="contact-details" name="details" rows="4" required placeholder="Tell us about your product, FinTech rails, AI bots, security/QA goals, or timeline..." class="w-full px-4 py-3 rounded-xl bg-iceBlue/70 border border-slate-300 text-ink placeholder-slate-400 focus:bg-white focus:outline-none focus:border-oceanBlue focus:ring-2 focus:ring-oceanBlue/20 transition-all resize-y"></textarea>
+                  <p id="err-details" class="hidden text-xs text-rose-600 mt-1.5">Please share a brief description (at least 10 characters).</p>
+                </div>
+
+                <button id="contact-submit-btn" type="submit" class="w-full py-3.5 px-6 rounded-full font-semibold text-white bg-oceanBlue hover:bg-oceanDark shadow-md transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                  <span>Send Project Inquiry</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                  </svg>
+                </button>
+                <div id="contact-fallback" class="hidden text-xs text-center text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3"></div>
+              </form>
+
+              <!-- Inline Success State -->
+              <div id="contact-success" class="hidden text-center py-10 space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-tealBrand">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-oceanDeep">Inquiry Received!</h3>
+                <p id="success-summary" class="text-sm text-body max-w-md mx-auto"></p>
+                <div class="pt-2">
+                  <button id="reset-contact-btn" type="button" class="px-5 py-2.5 rounded-full text-xs font-semibold text-oceanDark bg-sky-50 border border-sky-200 hover:bg-sky-100 transition-colors">
+                    Send Another Inquiry
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- DEEP OCEAN FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-deep-ocean text-sky-100 border-t border-sky-400/20 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-sky-300/20">
+        <div class="lg:col-span-2 space-y-3">
+          <a href="#hero" class="inline-flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-skyGlow to-oceanBlue flex items-center justify-center text-oceanDeep">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">NextGen <span class="text-skyGlow">Tech Services</span></span>
+          </a>
+          <p class="text-sm text-sky-200/80 max-w-md leading-relaxed">
+            High-trust software engineering for FinTech platforms, AI automation, Web apps, OWASP cybersecurity, and automated QA testing.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3.5">Explore</h4>
+          <ul class="space-y-2 text-sm text-sky-200/80">
+            <li><a href="#fintech" class="text-amber-300 hover:text-amber-200 font-medium transition-colors">FinTech Specialty</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Core Services</a></li>
+            <li><a href="#estimator" class="hover:text-white transition-colors">Scope Estimator</a></li>
+            <li><a href="#solutions" class="hover:text-white transition-colors">Blueprints</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3.5">Specialties</h4>
+          <ul class="space-y-2 text-sm text-sky-200/80">
+            <li><a href="#fintech" class="hover:text-amber-300 transition-colors">FinTech Integrations &amp; Cores</a></li>
+            <li><a href="#services" class="hover:text-skyGlow transition-colors">AI Agents &amp; Custom LLMs</a></li>
+            <li><a href="#services" class="hover:text-teal-300 transition-colors">Cybersecurity &amp; VAPT</a></li>
+            <li><a href="#services" class="hover:text-teal-300 transition-colors">QA &amp; Automation Testing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sky-200/70">
+        <p>&copy; 2026 NextGen Tech Services. All rights reserved.</p>
+        <p>Pune, India &bull; Global Remote &bull; Engineered for reliability.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DELIVERABLES MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="absolute inset-0 bg-oceanDeep/60 backdrop-blur-sm"></div>
+
+    <div class="relative w-full max-w-xl bg-white rounded-3xl border border-blue-200 shadow-ocean overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-iceBlue border-b border-slate-200 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider mb-2"></span>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-oceanDeep leading-tight"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-2 rounded-xl text-body hover:text-oceanDeep hover:bg-white transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <p id="modal-desc" class="text-sm text-body leading-relaxed"></p>
+
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-oceanDeep mb-3">Exact Deliverables</h4>
+          <ul id="modal-deliverables" class="space-y-2 text-sm text-ink"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-3.5 rounded-2xl bg-iceBlue border border-blue-100">
+            <div class="text-[11px] font-mono uppercase text-body mb-1">Typical Timeline</div>
+            <div id="modal-timeline" class="font-display font-bold text-oceanDeep text-sm"></div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-iceBlue border border-blue-100">
+            <div class="text-[11px] font-mono uppercase text-body mb-1">Starting Investment (Indicative)</div>
+            <div id="modal-price" class="font-display font-bold text-oceanBlue text-sm"></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-oceanDeep mb-2.5">Core Tech Stack</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-iceBlue border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button id="modal-cancel-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-full text-sm font-semibold text-body hover:text-oceanDeep bg-white border border-slate-300 transition-colors">
+          Close
+        </button>
+        <button id="modal-request-btn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-oceanBlue hover:bg-oceanDark shadow-sm transition-all">
+          Request This Service &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. UPGRADED 'ASK NEXTGEN AI' FLOATING CHATBOT WIDGET                  -->
+  <!-- ===================================================================== -->
+  <div id="chatbot-wrapper" class="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col items-end">
+    <!-- Chat Panel -->
+    <div id="chat-panel" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-w-[390px] rounded-3xl bg-white border border-blue-200 shadow-ocean overflow-hidden flex flex-col" style="height: min(540px, 78vh);">
+      <!-- Chat Header -->
+      <div class="px-4 py-3.5 bg-deep-ocean text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-skyGlow/20 border border-skyGlow/40 flex items-center justify-center text-skyGlow shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-sm leading-tight truncate">Ask NextGen AI</div>
+            <div class="text-[11px] text-sky-200/85 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Online &bull; Services &amp; General Chat</span>
+            </div>
+          </div>
+        </div>
+        <button id="chat-close-btn" type="button" aria-label="Close chat" class="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-iceBlue/70 space-y-3.5 text-sm"></div>
+
+      <!-- Quick-Reply Pills -->
+      <div class="px-3 py-2 bg-white border-t border-slate-200 flex overflow-x-auto no-scrollbar gap-1.5 shrink-0">
+        <button type="button" data-quick="Tell me about FinTech Services" class="chat-quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">FinTech Services</button>
+        <button type="button" data-quick="Tell me about Cybersecurity & QA Automation" class="chat-quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-50 text-tealBrand border border-teal-200 hover:bg-teal-100 transition-colors">Cybersecurity &amp; QA</button>
+        <button type="button" data-quick="How much does a project cost?" class="chat-quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-oceanDark border border-sky-200 hover:bg-sky-100 transition-colors">Estimate Cost</button>
+        <button type="button" data-quick="Tell me a tech joke or what else can you answer?" class="chat-quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-ink border border-slate-200 hover:bg-slate-200 transition-colors">Ask Anything Else</button>
+      </div>
+
+      <!-- Input Form -->
+      <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about services, math, time, or anything..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-iceBlue border border-slate-300 text-sm text-ink placeholder-slate-400 focus:bg-white focus:outline-none focus:border-oceanBlue transition-all" />
+        <button type="submit" aria-label="Send message" class="p-2.5 rounded-xl bg-oceanBlue hover:bg-oceanDark text-white shadow-sm transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button id="chat-toggle-btn" type="button" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-deep-ocean hover:bg-oceanMid text-white font-display font-bold text-sm shadow-ocean border border-sky-400/30 transition-all hover:-translate-y-0.5">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-skyGlow opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-skyGlow"></span>
+      </span>
+      <span>Ask NextGen AI</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =====================================================================
+      // 0. EMAIL ROUTING CONFIG (Add more emails to TO, CC, or BCC anytime)
+      // =====================================================================
+      const EMAIL_CONFIG = {
+        // Primary recipient is to[0]. Extra emails in `to` are automatically added to CC on FormSubmit.
+        to: ['prathmesh18102001@gmail.com'],
+        cc: ['pspandit189@gmail.com'],
+        // BCC emails are automatically included in the direct mailto: fallback.
+        bcc: []
+      };
+
+      function buildMailtoHref(subject = '', body = '') {
+        const toList = EMAIL_CONFIG.to.join(',');
+        const params = [];
+        if (EMAIL_CONFIG.cc.length) params.push('cc=' + encodeURIComponent(EMAIL_CONFIG.cc.join(',')));
+        if (EMAIL_CONFIG.bcc.length) params.push('bcc=' + encodeURIComponent(EMAIL_CONFIG.bcc.join(',')));
+        if (subject) params.push('subject=' + encodeURIComponent(subject));
+        if (body) params.push('body=' + encodeURIComponent(body));
+        return `mailto:${toList}${params.length ? '?' + params.join('&') : ''}`;
+      }
+
+      const directEmailLink = document.getElementById('direct-email-link');
+      if (directEmailLink) {
+        directEmailLink.textContent = EMAIL_CONFIG.to[0];
+        directEmailLink.href = buildMailtoHref('Project Inquiry — NextGen Tech Services');
+      }
+
+      // =====================================================================
+      // 1. DATA CATALOG: ALL 9 SERVICES (INR & USD), BLUEPRINTS & HERO TABS
+      // =====================================================================
+      let currentCurrency = 'INR';
+
+      function formatAmount(inrAmount, usdAmount) {
+        return currentCurrency === 'INR'
+          ? '₹' + Math.round(inrAmount).toLocaleString('en-IN')
+          : '$' + Math.round(usdAmount).toLocaleString('en-US');
+      }
+
+      function getPriceLabel(svc) {
+        return `From ${formatAmount(svc.inrMin, svc.baseMin)}`;
+      }
+
+      const SERVICES = [
+        {
+          id: 'fintech-integrations',
+          name: 'FinTech Special Integrations',
+          shortName: 'FinTech Integrations',
+          category: 'FinTech Specialty',
+          accent: 'amber',
+          isSpecial: true,
+          baseMin: 2200,
+          baseMax: 4000,
+          inrMin: 185000,
+          inrMax: 335000,
+          weeksMin: 2,
+          weeksMax: 4,
+          timeline: '1 – 3 Weeks',
+          desc: 'High-reliability payment rails, KYC/AML verification, banking APIs, and idempotent webhook orchestration for startups and enterprises.',
+          deliverables: [
+            'Stripe, Razorpay, Plaid & UPI payment gateway orchestration',
+            'Idempotent webhook handlers with dead-letter retry queues',
+            'Automated KYC/AML & KYB onboarding API integrations',
+            'Multi-currency invoicing, split payouts & reconciliation logs',
+            'PCI-DSS aligned token handling & audit trail dashboard'
+          ],
+          stack: ['Java 21', 'Spring Boot', 'Stripe', 'Razorpay', 'Plaid', 'PostgreSQL']
+        },
+        {
+          id: 'fintech-scratch',
+          name: 'FinTech Product Development from Scratch',
+          shortName: 'FinTech From Scratch',
+          category: 'FinTech Specialty',
+          accent: 'amber',
+          isSpecial: true,
+          baseMin: 5500,
+          baseMax: 9500,
+          inrMin: 460000,
+          inrMax: 800000,
+          weeksMin: 6,
+          weeksMax: 12,
+          timeline: '6 – 12 Weeks',
+          desc: 'End-to-end engineering of custom digital wallets, lending/NBFC platforms, payment orchestrators, and ACID double-entry ledgers.',
+          deliverables: [
+            'ACID-compliant double-entry ledger & immutable audit schema',
+            'High-throughput Java/Spring Boot & Apache Kafka microservices',
+            'Digital wallet, lending/BNPL, or neobank web & API core',
+            'Real-time fraud velocity checks & role-based admin portal',
+            'Load testing, OWASP hardening & zero-downtime AWS deployment'
+          ],
+          stack: ['Java 21', 'Spring Boot', 'Apache Kafka', 'PostgreSQL', 'Redis', 'AWS']
+        },
+        {
+          id: 'web-dev',
+          name: 'Web Development',
+          shortName: 'Web Development',
+          category: 'Core Engineering',
+          accent: 'blue',
+          bentoSpan: 'md:col-span-6 lg:col-span-6',
+          baseMin: 1800,
+          baseMax: 3400,
+          inrMin: 150000,
+          inrMax: 285000,
+          weeksMin: 2,
+          weeksMax: 5,
+          timeline: '2 – 5 Weeks',
+          desc: 'Fast, responsive SaaS platforms, customer portals, and high-converting web applications engineered with React, Next.js, and scalable backends.',
+          deliverables: [
+            'Responsive UI/UX in React, Next.js, or Tailwind CSS',
+            'RESTful & GraphQL APIs with Node.js, Python, or Spring Boot',
+            'Role-based authentication (JWT / OAuth2) & admin dashboards',
+            'Core Web Vitals optimization, SEO setup & CI/CD pipeline'
+          ],
+          stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL']
+        },
+        {
+          id: 'ai-integration',
+          name: 'AI Integration & Custom LLMs',
+          shortName: 'AI Integration',
+          category: 'AI & Automation',
+          accent: 'blue',
+          bentoSpan: 'md:col-span-6 lg:col-span-6',
+          baseMin: 2000,
+          baseMax: 3800,
+          inrMin: 170000,
+          inrMax: 320000,
+          weeksMin: 2,
+          weeksMax: 4,
+          timeline: '2 – 4 Weeks',
+          desc: 'Embed production RAG pipelines, document intelligence, and custom LLM workflows directly into your existing SaaS or internal tools.',
+          deliverables: [
+            'Private RAG knowledge base over PDFs, SQL & internal docs',
+            'Structured JSON extraction & automated workflow triggers',
+            'Prompt guardrails, token cost controls & evaluation harness',
+            'Secure API wrapper with streaming responses & fallback models'
+          ],
+          stack: ['Python', 'OpenAI / Gemini', 'LangChain', 'pgvector', 'FastAPI']
+        },
+        {
+          id: 'ai-bots',
+          name: 'AI Bot Creation',
+          shortName: 'AI Bot Creation',
+          category: 'AI & Automation',
+          accent: 'blue',
+          bentoSpan: 'md:col-span-6 lg:col-span-4',
+          baseMin: 1400,
+          baseMax: 2600,
+          inrMin: 115000,
+          inrMax: 220000,
+          weeksMin: 1,
+          weeksMax: 3,
+          timeline: '1 – 3 Weeks',
+          desc: '24/7 omnichannel AI support, lead-qualification, and booking agents for Web, WhatsApp, Slack, and CRM handoffs.',
+          deliverables: [
+            'Custom conversational AI agent trained on your business data',
+            'Web widget, WhatsApp Business & Slack channel integrations',
+            'Live CRM lead capture, ticket creation & human handoff rules',
+            'Conversation analytics dashboard & sentiment tracking'
+          ],
+          stack: ['Python', 'Node.js', 'WhatsApp API', 'Webhooks', 'RAG']
+        },
+        {
+          id: 'cybersecurity',
+          name: 'Cybersecurity',
+          shortName: 'Cybersecurity',
+          category: 'Security & Compliance',
+          accent: 'teal',
+          bentoSpan: 'md:col-span-3 lg:col-span-4',
+          baseMin: 1600,
+          baseMax: 3200,
+          inrMin: 135000,
+          inrMax: 270000,
+          weeksMin: 1,
+          weeksMax: 3,
+          timeline: '1 – 3 Weeks',
+          desc: 'Comprehensive VAPT, OWASP Top 10 hardening, JWT/OAuth2 security audits, and automated DevSecOps scanning for peace of mind.',
+          deliverables: [
+            'Web & API Vulnerability Assessment and Penetration Testing (VAPT)',
+            'OWASP Top 10 remediation & JWT / OAuth2 auth hardening',
+            'Cloud IAM, secrets management & dependency CVE audit',
+            'Executive risk report + re-verification certificate after fixes'
+          ],
+          stack: ['OWASP ZAP', 'Burp Suite', 'DevSecOps', 'JWT/OAuth2', 'AWS IAM']
+        },
+        {
+          id: 'qa-automation',
+          name: 'QA & Automation Testing',
+          shortName: 'QA & Automation',
+          category: 'Quality Engineering',
+          accent: 'teal',
+          bentoSpan: 'md:col-span-3 lg:col-span-4',
+          baseMin: 1400,
+          baseMax: 2800,
+          inrMin: 115000,
+          inrMax: 235000,
+          weeksMin: 1,
+          weeksMax: 3,
+          timeline: '1 – 3 Weeks',
+          desc: 'Zero-regression delivery with Selenium WebDriver, Playwright, Cucumber BDD frameworks, API testing, and CI/CD regression suites.',
+          deliverables: [
+            'End-to-end UI automation in Selenium WebDriver or Playwright',
+            'Readable Cucumber BDD test scenarios & Page Object Model',
+            'Automated REST API contract & load testing (RestAssured / k6)',
+            'GitHub Actions / Jenkins CI/CD execution with Allure reports'
+          ],
+          stack: ['Selenium', 'Playwright', 'Cucumber BDD', 'Java', 'RestAssured', 'CI/CD']
+        },
+        {
+          id: 'third-party',
+          name: 'Third-Party Integrations',
+          shortName: '3rd-Party APIs',
+          category: 'Systems Integration',
+          accent: 'blue',
+          bentoSpan: 'md:col-span-3 lg:col-span-6',
+          baseMin: 1200,
+          baseMax: 2400,
+          inrMin: 100000,
+          inrMax: 200000,
+          weeksMin: 1,
+          weeksMax: 3,
+          timeline: '1 – 3 Weeks',
+          desc: 'Seamless bi-directional sync across CRMs, ERPs, payment gateways, GDS travel APIs, and custom REST/GraphQL webhook pipelines.',
+          deliverables: [
+            'HubSpot, Salesforce, Zoho, SAP & ERP data synchronization',
+            'Resilient REST / GraphQL middleware with rate-limit handling',
+            'Webhook signature verification, retries & failure alerting',
+            'Clear OpenAPI / Swagger documentation & monitoring'
+          ],
+          stack: ['REST APIs', 'GraphQL', 'Webhooks', 'Node.js', 'Spring Boot']
+        },
+        {
+          id: 'data-analysis',
+          name: 'Data Analysis & BI',
+          shortName: 'Data Analysis & BI',
+          category: 'Data & Insights',
+          accent: 'blue',
+          bentoSpan: 'md:col-span-3 lg:col-span-6',
+          baseMin: 1500,
+          baseMax: 3000,
+          inrMin: 125000,
+          inrMax: 250000,
+          weeksMin: 2,
+          weeksMax: 4,
+          timeline: '2 – 4 Weeks',
+          desc: 'Turn raw operational data into executive clarity with automated ETL pipelines, SQL optimization, interactive dashboards, and predictive analytics.',
+          deliverables: [
+            'Automated Python / SQL ETL pipelines & data warehouse modeling',
+            'Interactive Power BI, Tableau, or custom React KPI dashboards',
+            'Query performance tuning & automated anomaly alerts',
+            'Forecasting & customer churn / cohort analysis models'
+          ],
+          stack: ['Python', 'SQL', 'Power BI', 'PostgreSQL', 'dbt', 'Pandas']
+        }
+      ];
+
+      const BLUEPRINTS = [
+        {
+          category: 'fintech',
+          badge: 'FinTech',
+          accent: 'amber',
+          title: 'Multi-Rail Payment & KYC Orchestrator',
+          desc: 'Unified checkout routing across Stripe, Razorpay, and UPI with automatic failover, idempotent webhooks, and instant KYC verification.',
+          metrics: '99.99% Auth Rate • 0 Duplicate Charges',
+          stack: ['Java 21', 'Spring Boot', 'Stripe', 'UPI', 'Kafka']
+        },
+        {
+          category: 'fintech',
+          badge: 'FinTech',
+          accent: 'amber',
+          title: 'High-Throughput Digital Wallet & Ledger',
+          desc: 'ACID double-entry ledger built from scratch for an NBFC/wallet platform with real-time settlement, split payouts, and audit exports.',
+          metrics: '5,000+ TPS • PCI-DSS Ready',
+          stack: ['Spring Boot', 'PostgreSQL', 'Redis', 'Kafka', 'AWS']
+        },
+        {
+          category: 'ai',
+          badge: 'AI & Bots',
+          accent: 'blue',
+          title: 'Omnichannel RAG Support & Sales Agent',
+          desc: 'Custom LLM assistant grounded in internal product docs and CRM data, resolving 78% of L1 tickets automatically on Web & WhatsApp.',
+          metrics: '78% Auto-Resolution • <1.4s Latency',
+          stack: ['Python', 'FastAPI', 'pgvector', 'WhatsApp API']
+        },
+        {
+          category: 'secqa',
+          badge: 'Security & QA',
+          accent: 'teal',
+          title: 'Zero-Regression CI/CD & OWASP Pipeline',
+          desc: 'Automated Selenium/Playwright Cucumber BDD regression suite paired with OWASP ZAP security gates on every pull request.',
+          metrics: '450+ Automated Tests • 0 Critical CVEs',
+          stack: ['Playwright', 'Selenium', 'Cucumber', 'OWASP ZAP']
+        },
+        {
+          category: 'webapi',
+          badge: 'Web & APIs',
+          accent: 'blue',
+          title: 'B2B SaaS Portal & ERP Sync Engine',
+          desc: 'Multi-tenant React/Next.js customer portal synced bi-directionally with Salesforce and SAP via resilient GraphQL & webhook workers.',
+          metrics: '99.95% Uptime • 100% Sync Accuracy',
+          stack: ['React', 'Next.js', 'Node.js', 'GraphQL']
+        },
+        {
+          category: 'data',
+          badge: 'Data',
+          accent: 'blue',
+          title: 'Real-Time Executive Revenue & Risk BI',
+          desc: 'Automated ETL pipeline aggregating payment, CRM, and product telemetry into live executive dashboards with anomaly alerting.',
+          metrics: '15-Min Freshness • 60% Faster Reporting',
+          stack: ['Python', 'SQL', 'Power BI', 'PostgreSQL']
+        }
+      ];
+
+      const HERO_PREVIEWS = {
+        fintech: `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono text-body uppercase">Ledger &amp; Payment Rail</div>
+                <div class="font-display font-bold text-oceanDeep text-base">Idempotent Settlement Engine</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-semibold">PCI-DSS Ready</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-iceBlue border border-blue-100">
+                <div class="text-[11px] text-body font-medium">24h Settled Volume</div>
+                <div class="font-display text-xl font-extrabold text-oceanDeep mt-0.5">$482,910</div>
+                <div class="text-[11px] font-semibold text-emerald-600 mt-0.5">+18.4% vs yesterday</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-iceBlue border border-blue-100">
+                <div class="text-[11px] text-body font-medium">Ledger Reconciliation</div>
+                <div class="font-display text-xl font-extrabold text-tealBrand mt-0.5">100.00%</div>
+                <div class="text-[11px] font-mono text-body mt-0.5">0 orphan txns</div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 divide-y divide-slate-100 text-xs">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-mono text-oceanDeep truncate">TXN-98412 &bull; Stripe / UPI</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold shrink-0">Settled</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-mono text-oceanDeep truncate">KYC-44210 &bull; Auto-Verify</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-oceanDark font-semibold shrink-0">Approved</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="font-mono text-oceanDeep truncate">LDG-77109 &bull; Double-Entry</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-semibold shrink-0">Committed</span>
+              </div>
+            </div>
+          </div>
+        `,
+        aibot: `
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono text-body uppercase">Omnichannel RAG Agent</div>
+                <div class="font-display font-bold text-oceanDeep text-base">Live Customer AI Conversation</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-oceanDark text-xs font-mono font-semibold">1.1s Latency</span>
+            </div>
+            <div class="space-y-2.5 bg-iceBlue/80 p-3.5 rounded-2xl border border-blue-100 text-xs">
+              <div class="flex justify-end">
+                <div class="bg-oceanBlue text-white px-3.5 py-2 rounded-2xl rounded-br-sm max-w-[85%]">
+                  Can you integrate Razorpay + KYC into our existing React app?
+                </div>
+              </div>
+              <div class="flex justify-start">
+                <div class="bg-white text-ink border border-slate-200 px-3.5 py-2.5 rounded-2xl rounded-bl-sm max-w-[90%] shadow-sm space-y-1.5">
+                  <p class="leading-relaxed">Yes! We wire Razorpay webhooks with idempotency keys + automated KYC in <strong>1–2 weeks</strong>.</p>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-semibold text-[10px]">FinTech Stack</span>
+                    <span class="px-2 py-0.5 rounded-full bg-teal-50 text-tealBrand font-semibold text-[10px]">OWASP Verified</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-body px-1">
+              <span>Channels: Web &bull; WhatsApp &bull; Slack</span>
+              <span class="text-emerald-600 font-semibold">CRM Sync Active</span>
+            </div>
+          </div>
+        `,
+        secqa: `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono text-body uppercase">DevSecOps &amp; QA Pipeline</div>
+                <div class="font-display font-bold text-oceanDeep text-base">OWASP + Automated Regression</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-tealBrand text-xs font-mono font-semibold">All Passed</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-teal-50/60 border border-teal-200/80">
+                <div class="text-[11px] text-teal-800 font-medium">OWASP Top 10 Audit</div>
+                <div class="font-display text-xl font-extrabold text-tealBrand mt-0.5">0 Critical</div>
+                <div class="text-[11px] text-body mt-0.5">JWT &amp; API Hardened</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-iceBlue border border-blue-100">
+                <div class="text-[11px] text-body font-medium">Playwright / Selenium</div>
+                <div class="font-display text-xl font-extrabold text-oceanDeep mt-0.5">428 / 428</div>
+                <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">100% Pass Rate</div>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium text-ink">API &amp; Checkout BDD Suite</span><span class="font-mono text-tealBrand font-semibold">100%</span></div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-full bg-tealBrand rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium text-ink">VAPT Security Coverage</span><span class="font-mono text-oceanBlue font-semibold">98.5%</span></div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-[98%] bg-oceanBlue rounded-full"></div></div>
+              </div>
+            </div>
+          </div>
+        `,
+        data: `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono text-body uppercase">Analytics &amp; ETL Warehouse</div>
+                <div class="font-display font-bold text-oceanDeep text-base">Executive KPI Telemetry</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-oceanDark text-xs font-mono font-semibold">ETL Synced</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-iceBlue border border-blue-100">
+              <div class="flex items-end justify-between gap-2 h-24 pt-2">
+                <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-sky-300 rounded-t-md h-10"></div><span class="text-[10px] font-mono text-body">Q1</span></div>
+                <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-sky-400 rounded-t-md h-14"></div><span class="text-[10px] font-mono text-body">Q2</span></div>
+                <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-oceanBlue rounded-t-md h-16"></div><span class="text-[10px] font-mono text-body">Q3</span></div>
+                <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-oceanDeep rounded-t-md h-20"></div><span class="text-[10px] font-mono text-oceanDeep font-bold">Q4</span></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="text-body">Pipeline: <strong class="text-oceanDeep">Python + SQL + Power BI</strong></span>
+              <span class="font-mono font-semibold text-emerald-600">+41% Conversion</span>
+            </div>
+          </div>
+        `
+      };
+
+      // =====================================================================
+      // 2. TOAST NOTIFICATION HELPER
+      // =====================================================================
+      function showToast(title, message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const accentMap = {
+          success: 'border-teal-300 bg-white text-oceanDeep',
+          info: 'border-sky-300 bg-white text-oceanDeep',
+          warning: 'border-amber-300 bg-white text-oceanDeep'
+        };
+        const dotMap = {
+          success: 'bg-tealBrand',
+          info: 'bg-oceanBlue',
+          warning: 'bg-amberBrand'
+        };
+        toast.className = `toast-animate pointer-events-auto rounded-2xl border shadow-ocean p-4 flex items-start gap-3 ${accentMap[type] || accentMap.success}`;
+        toast.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${dotMap[type] || dotMap.success}"></span>
+          <div class="min-w-0 flex-1">
+            <div class="font-display font-bold text-sm leading-tight">${title}</div>
+            <div class="text-xs text-body mt-0.5 leading-relaxed">${message}</div>
+          </div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 4200);
+      }
+
+      // =====================================================================
+      // 3. MOBILE NAVBAR TOGGLE
+      // =====================================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // =====================================================================
+      // 4. HERO INTERACTIVE PRODUCT CONSOLE TABS
+      // =====================================================================
+      const previewTabs = document.querySelectorAll('.preview-tab');
+      const previewStage = document.getElementById('preview-stage');
+
+      function activatePreviewTab(tabKey) {
+        previewTabs.forEach((btn) => {
+          const isActive = btn.dataset.previewTab === tabKey;
+          btn.className = isActive
+            ? 'preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-oceanDeep text-white shadow-sm'
+            : 'preview-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-iceBlue text-body hover:text-oceanDeep';
+        });
+        previewStage.innerHTML = HERO_PREVIEWS[tabKey] || HERO_PREVIEWS.fintech;
+      }
+
+      previewTabs.forEach((btn) => {
+        btn.addEventListener('click', () => activatePreviewTab(btn.dataset.previewTab));
+      });
+      activatePreviewTab('fintech');
+
+      // =====================================================================
+      // 5. RENDER 7 CORE SERVICES IN 12-COLUMN BENTO GRID
+      // =====================================================================
+      const bentoGrid = document.getElementById('bento-services-grid');
+      const coreServices = SERVICES.filter((s) => !s.isSpecial);
+
+      function renderBentoServices() {
+        bentoGrid.innerHTML = coreServices.map((svc) => {
+          const badgeStyle = svc.accent === 'teal'
+            ? 'bg-teal-50 border-teal-200 text-tealBrand'
+            : 'bg-sky-50 border-sky-200 text-oceanDark';
+          const btnStyle = svc.accent === 'teal'
+            ? 'text-tealBrand hover:text-teal-800'
+            : 'text-oceanBlue hover:text-oceanDark';
+
+          return `
+            <article class="${svc.bentoSpan} bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal visible">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold ${badgeStyle}">${svc.category}</span>
+                  <span class="text-xs font-mono text-body">${svc.timeline}</span>
+                </div>
+                <h3 class="font-display text-xl font-extrabold text-oceanDeep mb-2">${svc.name}</h3>
+                <p class="text-sm text-body leading-relaxed mb-5">${svc.desc}</p>
+                <div class="flex flex-wrap gap-1.5 mb-6">
+                  ${svc.stack.slice(0, 4).map((t) => `<span class="px-2.5 py-1 rounded-md bg-iceBlue text-oceanDeep text-xs font-mono font-medium">${t}</span>`).join('')}
+                </div>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <button type="button" data-service-id="${svc.id}" class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-semibold ${btnStyle} transition-colors">
+                  <span>View Deliverables</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                </button>
+                <span class="text-xs font-mono font-semibold text-body">${getPriceLabel(svc)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      renderBentoServices();
+
+      // =====================================================================
+      // 6. DELIVERABLES MODAL (ALL 9 SERVICES)
+      // =====================================================================
+      const modal = document.getElementById('service-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const modalRequestBtn = document.getElementById('modal-request-btn');
+      let activeModalService = null;
+
+      function openServiceModal(serviceId) {
+        const svc = SERVICES.find((s) => s.id === serviceId);
+        if (!svc) return;
+        activeModalService = svc;
+
+        const badge = document.getElementById('modal-badge');
+        badge.textContent = svc.category;
+        badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider mb-2 border ' + (
+          svc.accent === 'amber'
+            ? 'bg-amber-50 border-amber-200 text-amber-800'
+            : svc.accent === 'teal'
+              ? 'bg-teal-50 border-teal-200 text-tealBrand'
+              : 'bg-sky-50 border-sky-200 text-oceanDark'
+        );
+
+        document.getElementById('modal-title').textContent = svc.name;
+        document.getElementById('modal-desc').textContent = svc.desc;
+        document.getElementById('modal-timeline').textContent = svc.timeline;
+        document.getElementById('modal-price').textContent = getPriceLabel(svc);
+        document.getElementById('modal-deliverables').innerHTML = svc.deliverables.map((item) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sky-50 text-oceanBlue flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+            <span>${item}</span>
+          </li>
+        `).join('');
+        document.getElementById('modal-stack').innerHTML = svc.stack.map((tech) => `
+          <span class="px-2.5 py-1 rounded-md bg-iceBlue border border-blue-100 text-oceanDeep text-xs font-mono font-medium">${tech}</span>
+        `).join('');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeServiceModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.open-modal-btn');
+        if (trigger) openServiceModal(trigger.dataset.serviceId);
+      });
+      [modalBackdrop, modalCloseBtn, modalCancelBtn].forEach((el) => el.addEventListener('click', closeServiceModal));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeServiceModal();
+      });
+
+      modalRequestBtn.addEventListener('click', () => {
+        if (!activeModalService) return;
+        const serviceSelect = document.getElementById('contact-service');
+        const detailsField = document.getElementById('contact-details');
+        const optionMatch = Array.from(serviceSelect.options).find((opt) => opt.value === activeModalService.name);
+        serviceSelect.value = optionMatch ? optionMatch.value : 'Multiple / Custom Tech Solution';
+        detailsField.value = `Interested in: ${activeModalService.name}\nIndicative Starting Rate (${currentCurrency}): ${getPriceLabel(activeModalService)}\nTypical Timeline: ${activeModalService.timeline}\n\nProject goals: `;
+        closeServiceModal();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        showToast('Service Selected', `${activeModalService.name} pre-filled in the contact form.`, 'info');
+      });
+
+      // =====================================================================
+      // 7. LIVE 9-SERVICE PROJECT SCOPE ESTIMATOR
+      // =====================================================================
+      const estContainer = document.getElementById('estimator-services');
+      const estPriceEl = document.getElementById('est-price');
+      const estTimelineEl = document.getElementById('est-timeline');
+      const estSummaryList = document.getElementById('est-summary-list');
+      const estCountEl = document.getElementById('est-selected-count');
+      const complexityBtns = document.querySelectorAll('.complexity-btn');
+      const lockScopeBtn = document.getElementById('lock-scope-btn');
+
+      const selectedServiceIds = new Set(['fintech-integrations']);
+      let complexityKey = 'mvp';
+      const COMPLEXITY_MULTIPLIER = { mvp: 1.0, standard: 1.6, enterprise: 2.4 };
+      const COMPLEXITY_LABEL = {
+        mvp: 'MVP / Small Product',
+        standard: 'Standard / Growth',
+        enterprise: 'Enterprise / High-Scale'
+      };
+
+      function renderEstimatorChips() {
+        estContainer.innerHTML = SERVICES.map((svc) => {
+          const isSelected = selectedServiceIds.has(svc.id);
+          const activeClasses = svc.accent === 'amber'
+            ? 'border-amber-500 bg-amber-50/80 text-oceanDeep ring-1 ring-amber-400'
+            : svc.accent === 'teal'
+              ? 'border-tealBrand bg-teal-50/80 text-oceanDeep ring-1 ring-tealBrand/50'
+              : 'border-oceanBlue bg-sky-50/80 text-oceanDeep ring-1 ring-oceanBlue/40';
+          return `
+            <button type="button" data-est-id="${svc.id}" class="est-chip text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2 ${isSelected ? activeClasses : 'border-slate-200 bg-white text-body hover:border-blue-300'}">
+              <div class="min-w-0">
+                <div class="font-display font-bold text-xs sm:text-sm truncate ${isSelected ? 'text-oceanDeep' : 'text-ink'}">${svc.isSpecial ? '★ ' : ''}${svc.shortName}</div>
+                <div class="text-[11px] font-mono text-body mt-0.5">${getPriceLabel(svc)}</div>
+              </div>
+              <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${isSelected ? 'bg-oceanDeep text-white' : 'border border-slate-300 text-transparent'}">✓</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function updateEstimatorSummary() {
+        const mult = COMPLEXITY_MULTIPLIER[complexityKey];
+        const chosen = SERVICES.filter((s) => selectedServiceIds.has(s.id));
+        estCountEl.textContent = `${chosen.length} selected`;
+
+        if (chosen.length === 0) {
+          estPriceEl.textContent = currentCurrency === 'INR' ? '₹0' : '$0';
+          estTimelineEl.textContent = 'Select a service';
+          estSummaryList.innerHTML = '<li class="text-sky-200/70">Pick at least one service to estimate.</li>';
+          return;
+        }
+
+        const minUsd = Math.round(chosen.reduce((sum, s) => sum + s.baseMin, 0) * mult / 100) * 100;
+        const maxUsd = Math.round(chosen.reduce((sum, s) => sum + s.baseMax, 0) * mult / 100) * 100;
+        const minInr = Math.round(chosen.reduce((sum, s) => sum + s.inrMin, 0) * mult / 5000) * 5000;
+        const maxInr = Math.round(chosen.reduce((sum, s) => sum + s.inrMax, 0) * mult / 5000) * 5000;
+        const minWeeks = Math.max(1, Math.round(chosen.reduce((sum, s) => sum + s.weeksMin, 0) * (0.65 + (mult - 1) * 0.35)));
+        const maxWeeks = Math.max(minWeeks + 1, Math.round(chosen.reduce((sum, s) => sum + s.weeksMax, 0) * (0.7 + (mult - 1) * 0.4)));
+
+        estPriceEl.textContent = `${formatAmount(minInr, minUsd)} – ${formatAmount(maxInr, maxUsd)}`;
+        estTimelineEl.textContent = `${minWeeks} – ${maxWeeks} Weeks`;
+        estSummaryList.innerHTML = chosen.map((s) => `
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-skyGlow shrink-0"></span>
+            <span class="truncate">${s.name}</span>
+          </li>
+        `).join('');
+      }
+
+      // Currency toggle handler (syncs Service Cards, Modal, Estimator & Chatbot)
+      const currencyBtns = document.querySelectorAll('.currency-btn');
+      currencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCurrency = btn.dataset.currency;
+          currencyBtns.forEach((b) => {
+            const active = b.dataset.currency === currentCurrency;
+            b.className = active
+              ? 'currency-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-bold transition-all bg-skyGlow text-oceanDeep'
+              : 'currency-btn px-2.5 py-1 rounded-full text-[11px] font-mono font-bold transition-all text-sky-100 hover:text-white';
+          });
+          renderBentoServices();
+          renderEstimatorChips();
+          updateEstimatorSummary();
+          if (activeModalService && !modal.classList.contains('hidden')) {
+            document.getElementById('modal-price').textContent = getPriceLabel(activeModalService);
+          }
+        });
+      });
+
+      estContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.est-chip');
+        if (!btn) return;
+        const id = btn.dataset.estId;
+        if (selectedServiceIds.has(id)) selectedServiceIds.delete(id);
+        else selectedServiceIds.add(id);
+        renderEstimatorChips();
+        updateEstimatorSummary();
+      });
+
+      complexityBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          complexityKey = btn.dataset.complexity;
+          complexityBtns.forEach((b) => {
+            const active = b.dataset.complexity === complexityKey;
+            b.className = active
+              ? 'complexity-btn text-left p-4 rounded-2xl border-2 border-oceanBlue bg-sky-50/70 transition-all'
+              : 'complexity-btn text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 transition-all';
+          });
+          updateEstimatorSummary();
+        });
+      });
+
+      lockScopeBtn.addEventListener('click', () => {
+        const chosen = SERVICES.filter((s) => selectedServiceIds.has(s.id));
+        if (chosen.length === 0) {
+          showToast('No Services Selected', 'Please select at least one service to lock in your scope.', 'warning');
+          return;
+        }
+        const serviceSelect = document.getElementById('contact-service');
+        const detailsField = document.getElementById('contact-details');
+        serviceSelect.value = chosen.length === 1 ? chosen[0].name : 'Multiple / Custom Tech Solution';
+        detailsField.value =
+          `Locked Scope Estimate (${COMPLEXITY_LABEL[complexityKey]}):\n` +
+          `- Services: ${chosen.map((s) => s.name).join(', ')}\n` +
+          `- Indicative Budget (${currentCurrency}): ${estPriceEl.textContent}\n` +
+          `- Estimated Timeline: ${estTimelineEl.textContent}\n\nAdditional notes: `;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        showToast('Scope Locked In', 'Your estimated services and budget range have been added to the contact form.', 'success');
+      });
+
+      renderEstimatorChips();
+      updateEstimatorSummary();
+
+      // =====================================================================
+      // 8. FILTERABLE SOLUTIONS BLUEPRINTS
+      // =====================================================================
+      const solutionsGrid = document.getElementById('solutions-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderBlueprints(filter) {
+        const list = filter === 'all' ? BLUEPRINTS : BLUEPRINTS.filter((b) => b.category === filter);
+        solutionsGrid.innerHTML = list.map((bp) => {
+          const badgeCls = bp.accent === 'amber'
+            ? 'bg-amber-50 border-amber-200 text-amber-800'
+            : bp.accent === 'teal'
+              ? 'bg-teal-50 border-teal-200 text-tealBrand'
+              : 'bg-sky-50 border-sky-200 text-oceanDark';
+          return `
+            <article class="bg-white rounded-3xl border border-blue-200/80 p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold ${badgeCls}">${bp.badge}</span>
+                  <span class="text-[11px] font-mono text-emerald-700 font-semibold">${bp.metrics.split('•')[0].trim()}</span>
+                </div>
+                <h3 class="font-display text-lg font-extrabold text-oceanDeep mb-2">${bp.title}</h3>
+                <p class="text-sm text-body leading-relaxed mb-4">${bp.desc}</p>
+              </div>
+              <div class="pt-4 border-t border-slate-100 space-y-3">
+                <div class="text-xs font-mono font-semibold text-oceanDark">${bp.metrics}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${bp.stack.map((t) => `<span class="px-2 py-0.5 rounded-md bg-iceBlue text-oceanDeep text-[11px] font-mono">${t}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b.dataset.filter === filter;
+            b.className = active
+              ? 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-oceanDeep text-white shadow-sm transition-all'
+              : 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-body border border-slate-300 hover:border-oceanBlue hover:text-oceanDark transition-all';
+          });
+          renderBlueprints(filter);
+        });
+      });
+      renderBlueprints('all');
+
+      // =====================================================================
+      // 9. WORKING CONTACT FORM (FormSubmit AJAX + Mailto Fallback) + TOAST
+      // =====================================================================
+      const contactForm = document.getElementById('contact-form');
+      const contactSuccess = document.getElementById('contact-success');
+      const successSummary = document.getElementById('success-summary');
+      const resetContactBtn = document.getElementById('reset-contact-btn');
+      const contactSubmitBtn = document.getElementById('contact-submit-btn');
+      const contactFallback = document.getElementById('contact-fallback');
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        contactFallback.classList.add('hidden');
+
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const service = document.getElementById('contact-service').value;
+        const details = document.getElementById('contact-details').value.trim();
+
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        document.getElementById('err-name').classList.toggle('hidden', name.length >= 2);
+        document.getElementById('err-email').classList.toggle('hidden', validEmail);
+        document.getElementById('err-details').classList.toggle('hidden', details.length >= 10);
+
+        if (name.length < 2 || !validEmail || details.length < 10) {
+          showToast('Check Required Fields', 'Please complete your name, valid email, and brief project details.', 'warning');
+          return;
+        }
+
+        const primaryTo = EMAIL_CONFIG.to[0];
+        const allCc = [...EMAIL_CONFIG.to.slice(1), ...EMAIL_CONFIG.cc].filter(Boolean);
+        const payload = {
+          name,
+          email,
+          service,
+          currency: currentCurrency,
+          details,
+          _replyto: email,
+          _subject: `New Project Inquiry: ${service} (${name})`,
+          _template: 'table'
+        };
+        if (allCc.length) payload._cc = allCc.join(',');
+
+        const originalBtnHtml = contactSubmitBtn.innerHTML;
+        contactSubmitBtn.disabled = true;
+        contactSubmitBtn.innerHTML = '<span>Sending...</span>';
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(primaryTo)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && (data.success === 'true' || data.success === true)) {
+            successSummary.textContent = `Thanks, ${name}! Your inquiry for "${service}" has been sent. Our engineers will reach out to ${email} within 12 hours.`;
+            contactForm.classList.add('hidden');
+            contactSuccess.classList.remove('hidden');
+            showToast('Inquiry Sent!', `We received your ${service} request and will reply within 12 hours.`, 'success');
+          } else {
+            throw new Error(data.message || 'Submission failed');
+          }
+        } catch (err) {
+          const fallbackHref = buildMailtoHref(
+            `Project Inquiry: ${service} (${name})`,
+            `Name: ${name}\nEmail: ${email}\nService: ${service}\nCurrency: ${currentCurrency}\n\nDetails:\n${details}`
+          );
+          contactFallback.innerHTML = `Could not send automatically (if testing locally, open via Live Server). <a href="${fallbackHref}" class="underline font-bold">Click here to send via your Email App</a>.`;
+          contactFallback.classList.remove('hidden');
+          showToast('Email Fallback Ready', 'Use the link below the button to send via your email app.', 'warning');
+        } finally {
+          contactSubmitBtn.disabled = false;
+          contactSubmitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+
+      resetContactBtn.addEventListener('click', () => {
+        contactForm.reset();
+        contactFallback.classList.add('hidden');
+        contactSuccess.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      // =====================================================================
+      // 10. UPGRADED 'ASK NEXTGEN AI' MULTI-INTENT CONVERSATIONAL ENGINE
+      // =====================================================================
+      const chatToggleBtn = document.getElementById('chat-toggle-btn');
+      const chatPanel = document.getElementById('chat-panel');
+      const chatCloseBtn = document.getElementById('chat-close-btn');
+      const chatMessages = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      let chatInitialized = false;
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      // Safe basic arithmetic evaluator (no eval/Function)
+      function tryEvaluateMath(text) {
+        const cleaned = text.toLowerCase().replace(/what is|calculate|compute|solve|\?/g, '').trim();
+        const match = cleaned.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(-?\d+(?:\.\d+)?)$/);
+        if (!match) return null;
+        const a = parseFloat(match[1]);
+        const op = match[2];
+        const b = parseFloat(match[3]);
+        if (Number.isNaN(a) || Number.isNaN(b)) return null;
+        if ((op === '/' || op === '÷') && b === 0) return 'Division by zero is undefined—even for our FinTech ledgers!';
+        let result;
+        if (op === '+') result = a + b;
+        else if (op === '-') result = a - b;
+        else if (op === '*' || op === 'x' || op === '×') result = a * b;
+        else if (op === '/' || op === '÷') result = a / b;
+        const formatted = Number.isInteger(result) ? result : parseFloat(result.toFixed(4));
+        return `<strong>${a} ${op} ${b} = ${formatted}</strong>. Need help estimating a project budget too?`;
+      }
+
+      function appendMessage(sender, htmlContent, actions = []) {
+        const wrapper = document.createElement('div');
+        wrapper.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+          ? 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-oceanBlue text-white text-xs sm:text-sm leading-relaxed shadow-sm'
+          : 'max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white text-ink border border-slate-200 text-xs sm:text-sm leading-relaxed shadow-sm space-y-2';
+        bubble.innerHTML = `<div>${htmlContent}</div>`;
+
+        if (sender === 'bot' && actions.length > 0) {
+          const actionRow = document.createElement('div');
+          actionRow.className = 'flex flex-wrap gap-1.5 pt-1';
+          actions.forEach((act) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-iceBlue hover:bg-sky-100 text-oceanDark border border-blue-200 transition-colors';
+            btn.textContent = act.label;
+            btn.addEventListener('click', () => {
+              const target = document.querySelector(act.href);
+              if (target) target.scrollIntoView({ behavior: 'smooth' });
+              if (window.innerWidth < 640) chatPanel.classList.add('hidden');
+            });
+            actionRow.appendChild(btn);
+          });
+          bubble.appendChild(actionRow);
+        }
+
+        wrapper.appendChild(bubble);
+        chatMessages.appendChild(wrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        const el = document.createElement('div');
+        el.id = 'chat-typing';
+        el.className = 'flex justify-start';
+        el.innerHTML = `
+          <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-slate-200 flex items-center gap-1.5 shadow-sm">
+            <span class="typing-dot w-2 h-2 rounded-full bg-oceanBlue"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-oceanBlue"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-oceanBlue"></span>
+          </div>
+        `;
+        chatMessages.appendChild(el);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        const el = document.getElementById('chat-typing');
+        if (el) el.remove();
+      }
+
+      function getSvcPrice(id) {
+        const svc = SERVICES.find((s) => s.id === id);
+        return svc ? formatAmount(svc.inrMin, svc.baseMin) : '';
+      }
+
+      function generateBotReply(rawInput) {
+        const text = rawInput.trim();
+        const q = text.toLowerCase();
+
+        // 1. Live basic math
+        const mathAns = tryEvaluateMath(text);
+        if (mathAns) {
+          return {
+            html: mathAns,
+            actions: [{ label: 'Open Scope Estimator', href: '#estimator' }]
+          };
+        }
+
+        // 2. Date & Time
+        if (/\b(time|date|today|day is it)\b/.test(q)) {
+          const now = new Date();
+          return {
+            html: `It's currently <strong>${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong> on <strong>${now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</strong> (your local time). Ready to plan a project?`,
+            actions: [{ label: 'Book a Call', href: '#contact' }]
+          };
+        }
+
+        // 3. Tech Jokes / Fun
+        if (/\b(joke|funny|laugh|humor)\b/.test(q)) {
+          const jokes = [
+            'Why do Java developers wear glasses? Because they don’t C#! 😄',
+            'A QA engineer walks into a bar. Orders 1 beer, 0 beers, 999999999 beers, and -1 beers. Everything passes—until a real user asks where the bathroom is! 🧪',
+            'Why did the FinTech ledger break up with the spreadsheet? Too many commitment issues (not ACID compliant)! 💳'
+          ];
+          const pick = jokes[Math.floor(Math.random() * jokes.length)];
+          return {
+            html: `${pick}<br/><span class="text-body text-xs">I can also answer questions about our FinTech, AI, Security, or QA services!</span>`,
+            actions: [{ label: 'Explore Services', href: '#services' }, { label: 'Estimate Cost', href: '#estimator' }]
+          };
+        }
+
+        // 4. Greetings / Identity / Thanks / Farewell
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/.test(q)) {
+          return {
+            html: 'Hello! 👋 I’m <strong>NextGen AI</strong>. Ask me anything about our FinTech, AI, Web, Cybersecurity, or QA Automation services—or even a quick math, date, or general question!',
+            actions: [{ label: 'FinTech Specialty', href: '#fintech' }, { label: 'Scope Estimator', href: '#estimator' }]
+          };
+        }
+        if (/\b(who are you|what are you|how are you)\b/.test(q)) {
+          return {
+            html: 'I’m doing great—running at 99.99% uptime! ⚡ I’m the virtual assistant for <strong>NextGen Tech Services</strong> (Pune &amp; Global Remote), here to help you explore our 9 engineering services, estimate budgets, or connect with our engineers.',
+            actions: [{ label: 'View Services', href: '#services' }, { label: 'Contact Engineers', href: '#contact' }]
+          };
+        }
+        if (/\b(thank|thanks|thx|bye|goodbye|see you)\b/.test(q)) {
+          return {
+            html: 'You’re very welcome! Reach out anytime—our engineering team is always happy to help you launch.',
+            actions: [{ label: 'Send Inquiry', href: '#contact' }]
+          };
+        }
+
+        // 5. Core 9 Services Intents (Synced dynamically with INR/USD toggle)
+        if (/\b(fintech|stripe|razorpay|upi|plaid|wallet|ledger|kyc|aml|payment|nbfc|banking)\b/.test(q)) {
+          return {
+            html: `Our <strong>★ FinTech Specialty</strong> covers both <strong>Special Integrations</strong> (starting from <strong>${getSvcPrice('fintech-integrations')}</strong>, 1–3 weeks) and <strong>From-Scratch Core Platforms</strong> (starting from <strong>${getSvcPrice('fintech-scratch')}</strong>, 6–12 weeks).`,
+            actions: [{ label: 'Explore FinTech', href: '#fintech' }, { label: 'Estimate FinTech', href: '#estimator' }]
+          };
+        }
+        if (/\b(cyber|security|vapt|owasp|pentest|penetration|jwt|oauth|devsecops|hack)\b/.test(q)) {
+          return {
+            html: `Our <strong>Cybersecurity</strong> team delivers Web &amp; API VAPT, OWASP Top 10 hardening, JWT/OAuth2 audits, and DevSecOps CI/CD scanning—starting from <strong>${getSvcPrice('cybersecurity')}</strong> (indicative, 1–3 weeks).`,
+            actions: [{ label: 'View Services', href: '#services' }, { label: 'Request Audit', href: '#contact' }]
+          };
+        }
+        if (/\b(qa|test|testing|selenium|playwright|cucumber|bdd|automation|regression)\b/.test(q)) {
+          return {
+            html: `Our <strong>QA &amp; Automation Testing</strong> practice builds zero-regression Selenium WebDriver, Playwright, Cucumber BDD, and API test suites wired into your CI/CD pipeline—starting from <strong>${getSvcPrice('qa-automation')}</strong> (indicative).`,
+            actions: [{ label: 'View Services', href: '#services' }, { label: 'Estimate QA', href: '#estimator' }]
+          };
+        }
+        if (/\b(ai|bot|chatbot|llm|rag|agent|openai|gemini|gpt|whatsapp)\b/.test(q)) {
+          return {
+            html: `We build both <strong>AI Integrations &amp; Custom LLMs</strong> (starting from <strong>${getSvcPrice('ai-integration')}</strong>) and <strong>24/7 AI Bots</strong> for Web, WhatsApp, and Slack (starting from <strong>${getSvcPrice('ai-bots')}</strong>).`,
+            actions: [{ label: 'Explore AI Services', href: '#services' }, { label: 'Estimate AI', href: '#estimator' }]
+          };
+        }
+        if (/\b(web|website|saas|react|next|frontend|backend|portal|dashboard)\b/.test(q)) {
+          return {
+            html: `We engineer fast, responsive <strong>Web Applications &amp; SaaS Portals</strong> using React, Next.js, TypeScript, Node.js, Python, and Java/Spring Boot—starting from <strong>${getSvcPrice('web-dev')}</strong> (indicative, 2–5 weeks).`,
+            actions: [{ label: 'View Web Dev', href: '#services' }, { label: 'Estimate Web', href: '#estimator' }]
+          };
+        }
+        if (/\b(data|analytics|bi|etl|sql|power bi|tableau|forecast)\b/.test(q)) {
+          return {
+            html: `Our <strong>Data Analysis &amp; BI</strong> service turns raw data into live Power BI/Tableau dashboards, automated Python/SQL ETL pipelines, and predictive models—starting from <strong>${getSvcPrice('data-analysis')}</strong> (indicative).`,
+            actions: [{ label: 'Explore Data BI', href: '#services' }]
+          };
+        }
+        if (/\b(third.?party|crm|erp|salesforce|hubspot|sap|gds|webhook|api)\b/.test(q)) {
+          return {
+            html: `We handle <strong>Third-Party Integrations</strong> across CRMs, ERPs, GDS travel APIs, and custom REST/GraphQL webhook pipelines—starting from <strong>${getSvcPrice('third-party')}</strong> (indicative).`,
+            actions: [{ label: 'View Integrations', href: '#services' }]
+          };
+        }
+
+        // 6. Pricing / NDA / Tech Stack / Booking
+        if (/\b(price|pricing|cost|budget|quote|how much|rate|timeline|weeks|inr|usd)\b/.test(q)) {
+          return {
+            html: `Our indicative starting rates (${currentCurrency}) start from <strong>${getSvcPrice('third-party')} – ${getSvcPrice('fintech-integrations')}</strong> for focused integrations/MVPs and scale for enterprise platforms. Use the INR/USD toggle at the top or our live 9-service estimator for an instant range!`,
+            actions: [{ label: 'Open Scope Estimator', href: '#estimator' }, { label: 'Get Custom Quote', href: '#contact' }]
+          };
+        }
+        if (/\b(nda|confidential|contract|stack|java|spring|python|aws|kafka|book|call|meeting|contact|email|pune)\b/.test(q)) {
+          return {
+            html: 'Yes—we sign mutual <strong>NDAs</strong> before discovery, work across <strong>Java 21, Spring Boot, React, Python, Selenium, AWS &amp; Kafka</strong>, and operate from <strong>Pune, India + Global Remote</strong> with a <12-hour response SLA.',
+            actions: [{ label: 'Book Discovery Call', href: '#contact' }]
+          };
+        }
+
+        // 7. Adjacent Tech Requests (Mobile, Shopify, WordPress, DevOps, SEO, UI/UX)
+        if (/\b(mobile|ios|android|flutter|react native|shopify|wordpress|devops|cloud|docker|kubernetes|seo|ui\/ux|figma|design)\b/.test(q)) {
+          return {
+            html: `Great question! While our core focus is FinTech, Web, AI, Cybersecurity &amp; QA, our engineers regularly partner on <strong>${escapeHtml(text)}</strong>—including API backends, cloud DevOps/CI-CD, UI/UX systems, and mobile/e-commerce integrations. Tell us your exact goal and we’ll map the best approach!`,
+            actions: [{ label: 'Talk to an Engineer', href: '#contact' }, { label: 'Estimate Scope', href: '#estimator' }]
+          };
+        }
+
+        // 8. General / Off-Topic Warm & Helpful Handler
+        const topicSnippet = escapeHtml(text.length > 48 ? text.slice(0, 48) + '…' : text);
+        return {
+          html: `Haha, <em>"${topicSnippet}"</em> is an interesting one! While I specialize in <strong>NextGen Tech Services</strong> (FinTech, AI, Web, Cybersecurity &amp; QA) rather than general topics, I’m always happy to chat—and if you ever need software built, secured, or automated, I’ve got you covered.`,
+          actions: [
+            { label: 'Explore Services', href: '#services' },
+            { label: 'Calculate Estimate', href: '#estimator' },
+            { label: 'Talk to Human Engineer', href: '#contact' }
+          ]
+        };
+      }
+
+      function handleUserMessage(messageText) {
+        const trimmed = messageText.trim();
+        if (!trimmed) return;
+        appendMessage('user', escapeHtml(trimmed));
+        chatInput.value = '';
+        showTypingIndicator();
+
+        setTimeout(() => {
+          removeTypingIndicator();
+          const reply = generateBotReply(trimmed);
+          appendMessage('bot', reply.html, reply.actions || []);
+        }, 420);
+      }
+
+      function toggleChat(forceOpen) {
+        const willOpen = typeof forceOpen === 'boolean' ? forceOpen : chatPanel.classList.contains('hidden');
+        chatPanel.classList.toggle('hidden', !willOpen);
+        if (willOpen && !chatInitialized) {
+          chatInitialized = true;
+          appendMessage(
+            'bot',
+            'Hi! 👋 Welcome to <strong>NextGen Tech Services</strong>. Ask me about our <strong>FinTech Specialty</strong>, AI Bots, Cybersecurity, QA Automation, INR/USD pricing—or even a quick math/date/general question!',
+            [{ label: 'FinTech Specialty', href: '#fintech' }, { label: 'Scope Estimator', href: '#estimator' }]
+          );
+        }
+        if (willOpen) chatInput.focus();
+      }
+
+      chatToggleBtn.addEventListener('click', () => toggleChat());
+      chatCloseBtn.addEventListener('click', () => toggleChat(false));
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleUserMessage(chatInput.value);
+      });
+      document.querySelectorAll('.chat-quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleUserMessage(btn.dataset.quick));
+      });
+
+      // =====================================================================
+      // 11. SCROLL REVEAL OBSERVER
+      // =====================================================================
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
